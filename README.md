@@ -32,14 +32,6 @@ Every push to `main` runs a GitHub Actions pipeline ([`.github/workflows/deploy.
     └── deploy.yml             # CI/CD pipeline
 ```
 
-## Run locally
-
-```bash
-python -m http.server 8000
-```
-
-Then open [http://localhost:8000](http://localhost:8000).
-
 ## Contact
 
 [LinkedIn](https://www.linkedin.com/in/oneeka-s-b03a823a5) · [GitHub](https://github.com/oneeka510-cmd)
