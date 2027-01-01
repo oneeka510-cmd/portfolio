@@ -1,0 +1,6 @@
+# keep private files out of the public repo
+*.pdf
+.claude/
+.vscode/
+Thumbs.db
+desktop.ini
