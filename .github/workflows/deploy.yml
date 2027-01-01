@@ -1,7 +1,9 @@
-name: Deploy to GitHub Pages
+name: CI/CD
 
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
   workflow_dispatch:
 
@@ -11,11 +13,12 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   check:
+    name: Checks
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,8 +32,23 @@ jobs:
       - name: Check JavaScript syntax
         run: node --check script.js
 
+      - name: Validate HTML
+        run: npx --yes html-validate@9 index.html
+
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --accept 200..=299,999
+            --exclude '^https://fonts\.(googleapis|gstatic)\.com/?$'
+            index.html
+          fail: true
+
   deploy:
+    name: Deploy
     needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
